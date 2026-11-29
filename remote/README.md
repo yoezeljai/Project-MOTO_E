@@ -4,7 +4,7 @@ A one-screen remote for **Tinxy** Wi‑Fi switches and a **Samsung Tizen TV** (t
 It runs inside **Termux** on the phone (LineageOS 14.1 / Android 7.1) and is opened in the phone's browser.
 
 ```
-browser on the phone ──► http://127.0.0.1:8765 ──► server.py (Termux)
+browser on the phone ──► http://127.0.0.1:8775 ──► server.py (Termux)
                                                      ├─► Tinxy cloud API (lights)
                                                      └─► TV on home Wi‑Fi (WebSocket 8002/8001, Wake‑on‑LAN)
 ```
@@ -33,7 +33,7 @@ nano config.json        # paste the Tinxy API key, TV IP and TV MAC
 ./start.sh
 ```
 
-Then open **http://127.0.0.1:8765** in the browser. The first TV button press shows an **Allow** prompt on the TV; accept it with the normal remote once.
+Then open **http://127.0.0.1:8775** in the browser. The first TV button press shows an **Allow** prompt on the TV; accept it with the normal remote once.
 
 ## Notes
 

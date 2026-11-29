@@ -60,7 +60,7 @@ EOF
   echo "built out/MotoE-$name.apk"
 }
 
-build Lights com.motoe.lights http://127.0.0.1:8765/lights lights
-build TV     com.motoe.tv     http://127.0.0.1:8765/tv     tv
-build Clock  com.motoe.clock  http://127.0.0.1:8765/clock  clock
-build Stand  com.motoe.stand  http://127.0.0.1:8765/stand  stand stand
+build Lights com.motoe.lights http://127.0.0.1:8775/lights lights
+build TV     com.motoe.tv     http://127.0.0.1:8775/tv     tv
+build Clock  com.motoe.clock  http://127.0.0.1:8775/clock  clock
+build Stand  com.motoe.stand  http://127.0.0.1:8775/stand  stand stand

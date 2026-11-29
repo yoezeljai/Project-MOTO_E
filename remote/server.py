@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Moto E home remote: a tiny local web server for Tinxy lights and a Samsung TV.
 
-Runs inside Termux on the phone. Open http://127.0.0.1:8765 in the phone's browser.
+Runs inside Termux on the phone. Open http://127.0.0.1:8775 in the phone's browser.
 
 Only the Python standard library is required, plus `websocket-client`
 (pip install websocket-client) for the Samsung TV.
@@ -351,7 +351,7 @@ class Handler(BaseHTTPRequestHandler):
 
 def main():
     host = CONFIG.get("listen", "127.0.0.1")  # phone-only by default
-    port = int(CONFIG.get("port", 8765))
+    port = int(CONFIG.get("port", 8775))
     print("Moto E remote on http://%s:%d" % (host, port))
     ThreadingHTTPServer((host, port), Handler).serve_forever()
 
