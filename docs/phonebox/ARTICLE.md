@@ -179,6 +179,23 @@ it went from 0.9.32 to 0.10.4 without asking. I checked: every file matched the 
 security-relevant code hadn't weakened. But this agent can control my Mac, so I turned automatic updates off. Now I
 read the changelog and update by hand.
 
+## Making the widgets actually work
+
+On Wi-Fi, a few widgets were blank. None of it was caused by Wi-Fi; each needed something extra on the Mac:
+
+| Widget | Problem | Fix |
+|---|---|---|
+| Now Playing | "Nothing playing" | `brew install nowplaying-cli`. It even picks up a YouTube tab in Chrome |
+| Volume | "n/a" | My sound goes to a monitor over DisplayPort, and macOS has no volume for that. `brew install m1ddc` lets PhoneBox *read* the monitor's level, but not change it |
+| GitHub | "can't start gh" | Install `gh` and sign in, using a **read-only fine-grained token** (Pull requests, Commit statuses, Actions: read). The default `gh auth login` grants write access to every repo, far more than a status tile needs |
+| AI quotas | "unavailable" | PhoneBox only uses the Claude Code *command-line* sign-in, not the desktop app's. I didn't want to install it for one tile, so I hid that page |
+| Spotify key | did nothing | Spotify isn't installed. I pointed the key at `music.youtube.com` instead |
+
+Two things I'd tell anyone doing this: copy GitHub tokens with the copy button, then load them with
+`pbpaste | gh auth login --with-token`, because a hand-pasted token gave me a 401. And check every macOS permission
+prompt before clicking Allow: I allowed one I didn't need ("control Terminal") and had to switch it off again under
+Privacy & Security › Automation.
+
 ## Lessons
 
 1. Check what the phone needs before anything else. Here it was the WebView version, not RAM or Android version.
@@ -186,3 +203,4 @@ read the changelog and update by hand.
 3. Read the installer, then skip `curl | bash`: download the release and check its checksum.
 4. Turn off anything that lets the panel act on the computer until you actually need it.
 5. Check the auto-update setting on day one, not day three.
+6. Give every integration the smallest sign-in that works, such as a read-only token, not your full account.
