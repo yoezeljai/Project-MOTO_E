@@ -154,9 +154,35 @@ swipes stutter, at about 110 ms a frame (roughly 9 fps). The panel uses about 15
 Power was the other catch. With the screen forced on, the Mac's USB port barely kept up, and the phone sat at 10%. On a
 phone with a broken power button, a flat battery means it can't be switched back on, so I turned the brightness down to about 30%. It then charged at roughly 0.25 A: 10% to 12% in nine minutes, so about four to five hours to full from the Mac's USB port.
 
+## Cutting the cable: switching to Wi-Fi
+
+After two days I wanted the phone off the Mac's cable. What that took:
+
+1. **New keys first.** I generated a new Wi-Fi key and webhook key in Settings, because the old ones had appeared in a
+   log while I was checking the config.
+2. **Turned on** General › Wi-Fi & Tailscale › *Let the phone connect without the USB cable*, saved, then restarted the
+   agent. It now listens on port 8766 (HTTPS with a pinned certificate) on every network the Mac joins.
+3. **macOS firewall:** the first Wi-Fi connection hung until I clicked *Allow* on "accept incoming network
+   connections". Until then, the phone just timed out.
+4. **Pairing without the camera:** with the phone still on the cable, the agent handed it the new key and the Mac's
+   addresses. No QR scan was needed, which helps with a fixed-focus camera.
+5. **Power:** the screen stays on, so the phone moved to a wall charger. It charges faster there than on the Mac's USB port.
+
+The trade-off: port 8766 is open on any Wi-Fi the MacBook joins, including cafés. It still needs TLS and the paired
+key, but it's worth knowing. And if the router gives the Mac a new IP address, the phone needs one plug-in to learn it
+again, so I'm giving the Mac a fixed IP in the router.
+
+## The surprise: automatic updates
+
+PhoneBox installs new releases by itself every 6 hours by default, on the Mac and on the phone over USB. In two days
+it went from 0.9.32 to 0.10.4 without asking. I checked: every file matched the official release checksums, and the
+security-relevant code hadn't weakened. But this agent can control my Mac, so I turned automatic updates off. Now I
+read the changelog and update by hand.
+
 ## Lessons
 
 1. Check what the phone needs before anything else. Here it was the WebView version, not RAM or Android version.
 2. Look for port clashes with things you already run.
 3. Read the installer, then skip `curl | bash`: download the release and check its checksum.
 4. Turn off anything that lets the panel act on the computer until you actually need it.
+5. Check the auto-update setting on day one, not day three.
